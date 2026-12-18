@@ -146,6 +146,18 @@ h1,h2,h3{font-family:Sriracha,cursive;margin:0;line-height:1.4;font-weight:400}
 @media (min-width:700px){.c{max-width:460px}.grid{gap:26px 18px}}
 @media (prefers-reduced-motion:reduce){.gift,.snowman,.final .big{animation:none}}
 </style>
+<style>
+/* rounded, softer edges on every decoration */
+.tape{border-radius:7px}
+.unlock span{border-radius:12px}
+.pol{border-radius:16px}.pol .tr{border-radius:11px}
+.letter{border-radius:22px}
+.box{border-radius:14px 14px 24px 24px}.box .lid{border-radius:14px}.box .lid::before{border-radius:6px}
+.gift .b{border-radius:16px 16px 24px 24px}.gift .l{border-radius:16px}.gift .rib{border-radius:6px}
+.opt{border-radius:18px}.cp{border-radius:20px}.cp .stamp{border-radius:12px}.cnt{border-radius:99px}
+.spot.on::before{border-radius:4px}#lights i::before{border-radius:3px}
+.stk *,.tree svg *{stroke-linejoin:round;stroke-linecap:round}
+</style>
 <style>#rot{display:none;position:fixed;inset:0;z-index:9999;background:#fff0f3;color:#c8324b;font-family:Sriracha,Itim,sans-serif;text-align:center;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}#rot .ph{font-size:64px;animation:rt 1.6s ease-in-out infinite}#rot p{font-size:22px;margin:0}#rot small{font-family:Itim,sans-serif;font-size:16px;color:#a05a68}@keyframes rt{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}@media (orientation:landscape) and (hover:none){#rot{display:flex}}</style><style>
 #lights{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 40px);height:22px;z-index:4;pointer-events:none;overflow:hidden}
 #lights svg{position:absolute;inset:0;width:100%;height:100%}
@@ -154,7 +166,7 @@ h1,h2,h3{font-family:Sriracha,cursive;margin:0;line-height:1.4;font-weight:400}
 @keyframes blink{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.35;filter:none}}
 .tree{position:relative;width:min(300px,78vw);margin:0 auto}
 .tree svg{width:100%;display:block}
-.spot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px dashed #fff;background:#ffffff33;padding:0;animation:pulse 1.4s ease-in-out infinite}
+.spot{position:absolute;width:34px;height:34px;box-shadow:0 2px 4px #0002;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px dashed #fff;background:#ffffff33;padding:0;animation:pulse 1.4s ease-in-out infinite}
 .spot.on{border:0;animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
 .spot.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9 0 18%,transparent 20%),var(--b)}
 .spot.on::before{content:"";position:absolute;top:-6px;left:13px;width:8px;height:6px;background:#ffc94d;border-radius:2px}
@@ -186,8 +198,8 @@ h1,h2,h3{font-family:Sriracha,cursive;margin:0;line-height:1.4;font-weight:400}
 <section class="pg on">
  <div class="c">
   <svg class="stk" style="left:2%;top:-30px;width:46px;transform:rotate(-15deg)" viewBox="0 0 40 80"><path d="M28 74V22a10 10 0 0 0-20 0" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M28 74V22a10 10 0 0 0-20 0" fill="none" stroke="#e8455a" stroke-width="10" stroke-linecap="round" stroke-dasharray="7 7"/></svg>
-  <svg class="stk" style="right:4%;top:-14px;width:54px;transform:rotate(10deg)" viewBox="0 0 60 70"><path d="M30 4 52 40H40l14 18H6l14-18H8z" fill="#3fa877"/><rect x="25" y="58" width="10" height="10" fill="#a0684b"/><circle cx="22" cy="36" r="3" fill="#e8455a"/><circle cx="38" cy="48" r="3" fill="#ffc94d"/><circle cx="31" cy="22" r="3" fill="#ffc94d"/></svg>
-  <svg class="stk" style="right:8%;bottom:-10px;width:48px;transform:rotate(-12deg)" viewBox="0 0 50 50"><path d="M25 6c-9 0-14 8-14 18v10l-5 6h38l-5-6V24c0-10-5-18-14-18z" fill="#ffc94d"/><circle cx="25" cy="44" r="5" fill="#e8455a"/><path d="M18 6l7 5 7-5" stroke="#3fa877" stroke-width="4" fill="none"/></svg>
+  <svg class="stk" style="right:4%;top:-14px;width:54px;transform:rotate(10deg)" viewBox="0 0 60 70"><rect x="25" y="56" width="10" height="11" rx="3" fill="#a0684b"/><path d="M30 8 48 38H40l11 16H9l11-16H12z" fill="#3fa877" stroke="#3fa877" stroke-width="8" stroke-linejoin="round"/><circle cx="22" cy="36" r="3" fill="#e8455a"/><circle cx="38" cy="48" r="3" fill="#ffc94d"/><circle cx="31" cy="22" r="3" fill="#ffc94d"/></svg>
+  <svg class="stk" style="right:8%;bottom:-10px;width:48px;transform:rotate(-12deg)" viewBox="0 0 50 50"><path d="M25 8c-8 0-12 7-12 16v10l-4 5h32l-4-5V24c0-9-4-16-12-16z" fill="#ffc94d" stroke="#ffc94d" stroke-width="5" stroke-linejoin="round"/><circle cx="25" cy="44" r="5" fill="#e8455a"/><path d="M18 6l7 5 7-5" stroke="#3fa877" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h1 class="title">เปิดเลย</h1>
   <div class="gift" id="gift" role="button" aria-label="เปิดกล่องของขวัญ"><div class="b"></div><div class="l"></div><div class="rib"></div><div class="bow"></div></div>
   <p class="hint">แตะที่กล่องได้เลย 🎁<br><small>เปิดเสียงด้วยนะ 🎶</small></p>
@@ -391,11 +403,14 @@ h1,h2,h3{font-family:Sriracha,cursive;margin:0;line-height:1.4;font-weight:400}
   <h2 class="secttl">มาแต่งต้นไม้กัน</h2>
   <p class="sub">แตะวงกลมให้ครบ 8 ลูก แล้วดูว่าจะเกิดอะไรขึ้น</p>
   <div class="tree" id="tree">
-   <svg viewBox="0 0 300 360"><polygon id="tstar" points="150,8 160,34 188,34 165,50 174,77 150,61 126,77 135,50 112,34 140,34" fill="#e4d6cf" stroke="#fff" stroke-width="3"/>
-   <path d="M150 62 L218 150 H190 L250 235 H215 L280 320 H20 L85 235 H50 L110 150 H82 Z" fill="#3fa877" stroke="#2c7d57" stroke-width="4" stroke-linejoin="round"/>
-   <path d="M98 150 Q150 175 202 150 M70 235 Q150 268 230 235" fill="none" stroke="#ffc94d" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
-   <circle class="tw" cx="120" cy="190" r="3" fill="#fff"/><circle class="tw" cx="185" cy="205" r="3" fill="#fff"/><circle class="tw" cx="150" cy="290" r="3" fill="#fff"/><circle class="tw" cx="95" cy="290" r="3" fill="#fff"/>
-   <rect x="128" y="320" width="44" height="32" rx="4" fill="#a0684b"/></svg>
+   <svg viewBox="0 0 300 360"><rect x="128" y="312" width="44" height="40" rx="10" fill="#c98a6a" stroke="#a0684b" stroke-width="4"/>
+   <g fill="#3fa877" stroke="#2c7d57" stroke-width="5" stroke-linejoin="round">
+   <path d="M150 196 L262 298 Q280 316 256 322 Q228 336 200 324 Q175 336 150 324 Q125 336 100 324 Q72 336 44 322 Q20 316 38 298 Z"/>
+   <path d="M150 116 L232 214 Q246 234 222 238 Q198 250 175 240 Q150 250 125 240 Q102 250 78 238 Q54 234 68 214 Z"/>
+   <path d="M150 58 Q159 58 165 68 L208 136 Q218 152 198 155 Q174 163 150 156 Q126 163 102 155 Q82 152 92 136 L135 68 Q141 58 150 58 Z"/></g>
+   <path d="M90 196 Q150 222 210 196 M66 282 Q150 312 234 282" fill="none" stroke="#ffc94d" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+   <circle class="tw" cx="120" cy="140" r="3" fill="#fff"/><circle class="tw" cx="190" cy="215" r="3" fill="#fff"/><circle class="tw" cx="150" cy="290" r="3" fill="#fff"/><circle class="tw" cx="110" cy="222" r="3" fill="#fff"/>
+   <path id="tstar" d="M150 10 L159 30 Q160 33 163 33 L184 35 Q190 36 186 40 L170 54 Q168 56 169 59 L174 80 Q175 86 170 83 L152 72 Q150 71 148 72 L130 83 Q125 86 126 80 L131 59 Q132 56 130 54 L114 40 Q110 36 116 35 L137 33 Q140 33 141 30 Z" fill="#e4d6cf" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
   </div>
   <p id="tmsg">แต่งแล้ว 0/8</p>
  </div>
@@ -468,8 +483,11 @@ bk.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
 
 // videos play by themselves when their slide is on screen
 function autoVid(){pgs.forEach((p,k)=>p.querySelectorAll('.sl').forEach(sl=>{const tr=sl.querySelector('.tr'),i=Math.round(tr.scrollLeft/(tr.clientWidth||1));
- [...tr.children].forEach((sd,j)=>{const v=sd.querySelector('video');if(!v)return;if(k==cur&&j==i){v.muted=true;const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()})}))}
+ [...tr.children].forEach((sd,j)=>{const v=sd.querySelector('video');if(!v)return;if(k==cur&&j==i){v.muted=true;const pr=v.play();if(pr)pr.catch(()=>{v.controls=true})}else v.pause()})}))}
 
+
+// if the phone blocks autoplay (e.g. Low Power Mode), show controls so a tap plays it
+document.querySelectorAll('video').forEach(v=>{v.addEventListener('playing',()=>{v.controls=false});v.addEventListener('click',()=>{if(v.paused){v.muted=true;v.play().catch(()=>{v.controls=true})}})});
 // day counter (local date)
 {const now=new Date(),start=new Date(2026,1,2),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),xmas=new Date(2026,11,25);
  document.getElementById('days').textContent=Math.round((today-start)/864e5);
