@@ -482,12 +482,12 @@ document.querySelectorAll('.sl').forEach(sl=>{const tr=sl.querySelector('.tr'),d
 const cols=[['#e8455a','#fff'],['#fffaf3','#3fa877'],['#3fa877','#fff'],['#ffc94d','#5a2a2a'],['#fff','#e8455a'],['#e8455a','#fff']];
 'UNLOCK'.split('').forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;s.style.background=cols[i][0];s.style.color=cols[i][1];
  s.style.fontFamily=i%2?'Georgia,serif':'Sriracha,cursive';s.style.transform=`rotate(${[-6,4,-3,7,-5,3][i]}deg)`;document.getElementById('ul').appendChild(s)});
-const CODE='222026';let code='',busy=false;const pins=[...document.querySelectorAll('#pins i')],pad=document.getElementById('pad'),msg=document.getElementById('msg'),pp=document.getElementById('pins');
+const CODE='300499';let code='',busy=false;const pins=[...document.querySelectorAll('#pins i')],pad=document.getElementById('pad'),msg=document.getElementById('msg'),pp=document.getElementById('pins');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k==='')b.style.visibility='hidden';
  b.onclick=()=>{if(unlocked||busy)return;if(k==='⌫')code=code.slice(0,-1);else if(code.length<6)code+=k;
   pins.forEach((p,i)=>p.classList.toggle('f',i<code.length));
   if(code.length==6){if(code==CODE){unlocked=true;msg.textContent='ถูกต้อง! 💚';const r=pp.getBoundingClientRect();pop(r.left+r.width/2,r.top,40,[0,1]);setTimeout(()=>go(2),800)}
-   else{msg.textContent='ยังไม่ใช่นะ ลองนึกถึงวันของเรา';pp.classList.remove('bad');void pp.offsetWidth;pp.classList.add('bad');busy=true;setTimeout(()=>{code='';busy=false;pins.forEach(p=>p.classList.remove('f'))},450)}}};pad.appendChild(b)});
+   else{msg.textContent='ยังไม่ใช่นะ ลองนึกถึงวันสำคัญของเธอ';pp.classList.remove('bad');void pp.offsetWidth;pp.classList.add('bad');busy=true;setTimeout(()=>{code='';busy=false;pins.forEach(p=>p.classList.remove('f'))},450)}}};pad.appendChild(b)});
 
 // quiz: any answer is fine
 document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));o.classList.add('pick');
