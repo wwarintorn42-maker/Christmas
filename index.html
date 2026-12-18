@@ -254,7 +254,7 @@ h1,h2,h3{font-family:Sriracha,cursive;margin:0;line-height:1.4;font-weight:400}
   <div class="pol" style="--r:-2deg"><div class="tape"></div>
    <span class="emo" style="left:-14px;top:-16px;transform:rotate(-14deg)">🎀</span>
    <span class="emo" style="right:-12px;bottom:30px;transform:rotate(12deg)">⭐</span>
-   <div class="sl"><div class="tr"><div class="sd"><video src="IMG_1784.mp4" poster="IMG_1784_poster.jpg" controls muted playsinline preload="metadata"></video></div><div class="sd"><img src="m01.jpg" alt="วันดูพระอาทิตย์ตก" loading="lazy"></div></div><button class="ar l" aria-label="รูปก่อนหน้า">‹</button><button class="ar r" aria-label="รูปถัดไป">›</button><span class="cnt">1/2</span></div>
+   <div class="sl"><div class="tr"><div class="sd"><video src="IMG_1784.mp4" poster="IMG_1784_poster.jpg" muted loop playsinline preload="metadata"></video></div><div class="sd"><img src="m01.jpg" alt="วันดูพระอาทิตย์ตก" loading="lazy"></div></div><button class="ar l" aria-label="รูปก่อนหน้า">‹</button><button class="ar r" aria-label="รูปถัดไป">›</button><span class="cnt">1/2</span></div>
    <div class="sdots"><i class="on"></i><i></i></div>
   </div>
   <div class="note" style="--n:1deg">
@@ -329,7 +329,7 @@ h1,h2,h3{font-family:Sriracha,cursive;margin:0;line-height:1.4;font-weight:400}
   <div class="pol" style="--r:2deg"><div class="tape"></div>
    <span class="emo" style="left:-14px;top:-16px;transform:rotate(-14deg)">🎅</span>
    <span class="emo" style="right:-12px;bottom:30px;transform:rotate(12deg)">❄️</span>
-   <div class="sl"><div class="tr"><div class="sd"><video src="IMG_4131.mp4" poster="IMG_4131_poster.jpg" controls muted playsinline preload="metadata"></video></div><div class="sd"><img src="m06.jpg" alt="สวนน้ำ" loading="lazy"></div><div class="sd"><img src="m06b.jpg" alt="สวนน้ำ" loading="lazy"></div><div class="sd"><img src="m06c.jpg" alt="สวนน้ำ" loading="lazy"></div><div class="sd"><img src="m06d.jpg" alt="สวนน้ำ" loading="lazy"></div></div><button class="ar l" aria-label="รูปก่อนหน้า">‹</button><button class="ar r" aria-label="รูปถัดไป">›</button><span class="cnt">1/5</span></div>
+   <div class="sl"><div class="tr"><div class="sd"><video src="IMG_4131.mp4" poster="IMG_4131_poster.jpg" muted loop playsinline preload="metadata"></video></div><div class="sd"><img src="m06.jpg" alt="สวนน้ำ" loading="lazy"></div><div class="sd"><img src="m06b.jpg" alt="สวนน้ำ" loading="lazy"></div><div class="sd"><img src="m06c.jpg" alt="สวนน้ำ" loading="lazy"></div><div class="sd"><img src="m06d.jpg" alt="สวนน้ำ" loading="lazy"></div></div><button class="ar l" aria-label="รูปก่อนหน้า">‹</button><button class="ar r" aria-label="รูปถัดไป">›</button><span class="cnt">1/5</span></div>
    <div class="sdots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="note" style="--n:-1deg">
@@ -462,8 +462,13 @@ function go(i){if(i<0||i>=pgs.length)return;
  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k==i));
  bk.disabled=i==0;nx.disabled=i==pgs.length-1||(i==0&&!giftOpen)||(i==1&&!unlocked)||(i==2&&!answered)||(i==TREE&&!treeDone);
  if(i==LETTER)setTimeout(()=>{if(cur==LETTER)typeLetter()},500);else if(typed)finishType();
+ autoVid();
  if(i==pgs.length-1)setTimeout(()=>{if(cur==pgs.length-1){burst=120;fireworks()}},400)}
 bk.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+
+// videos play by themselves when their slide is on screen
+function autoVid(){pgs.forEach((p,k)=>p.querySelectorAll('.sl').forEach(sl=>{const tr=sl.querySelector('.tr'),i=Math.round(tr.scrollLeft/(tr.clientWidth||1));
+ [...tr.children].forEach((sd,j)=>{const v=sd.querySelector('video');if(!v)return;if(k==cur&&j==i){v.muted=true;const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()})}))}
 
 // day counter (local date)
 {const now=new Date(),start=new Date(2026,1,2),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),xmas=new Date(2026,11,25);
@@ -476,7 +481,7 @@ document.querySelectorAll('.sl').forEach(sl=>{const tr=sl.querySelector('.tr'),d
  const to=i=>tr.scrollTo({left:((i+n)%n)*tr.clientWidth,behavior:'smooth'});
  sl.querySelector('.l').onclick=()=>to(k-1);sl.querySelector('.r').onclick=()=>to(k+1);
  tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==k){k=i;ds.forEach((d,j)=>d.classList.toggle('on',j===i));c.textContent=(i+1)+'/'+n;
-  tr.querySelectorAll('video').forEach(v=>v.pause())}},{passive:true})});
+  autoVid()}},{passive:true})});
 
 // unlock letters, cut-out style
 const cols=[['#e8455a','#fff'],['#fffaf3','#3fa877'],['#3fa877','#fff'],['#ffc94d','#5a2a2a'],['#fff','#e8455a'],['#e8455a','#fff']];
